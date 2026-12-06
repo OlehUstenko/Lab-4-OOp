@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text;
 
 namespace Lab_4_OOp
 {
@@ -61,6 +62,20 @@ namespace Lab_4_OOp
 
         static void Main(string[] args)
         {
+            Console.OutputEncoding = Encoding.UTF8;
+            Console.InputEncoding = Encoding.UTF8;
+
+            // Створюємо дві точки (через градуси для наочності)
+            var p1 = PolarCoordinates.FromDegrees(4, 30);  // r = 4, кут 30°
+            var p2 = PolarCoordinates.FromDegrees(2, 60);  // r = 2, кут 60°
+
+            Console.WriteLine($"P1: {p1}");
+            Console.WriteLine($"P2: {p2}\n");
+
+            Console.WriteLine($"Додавання:  {p1.Add(p2)}");
+            Console.WriteLine($"Віднімання: {p1.Subtract(p2)}");
+            Console.WriteLine($"Множення:   {p1.Multiply(p2)}"); // Очікуємо r = 8, кут 90°
+            Console.WriteLine($"Ділення:    {p1.Divide(p2)}");   // Очікуємо r = 2, кут -30° (330°)
             // 1. Обов'язкова перевірка (a+b)^2 з умови
             testAPlusBSquare(new MyFrac(1, 3), new MyFrac(1, 6));
             testAPlusBSquare(new MyComplex(1, 3), new MyComplex(1, 6));
